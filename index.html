@@ -585,7 +585,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(55, innerWidth/innerHeight, 0.5, 1200);
-function resize(){ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); if(typeof Post!=='undefined')Post.resize(); }
+function resize(){ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); if(window.__post)window.__post.resize(); }
 addEventListener('resize',resize); resize();
 
 let hemi=new THREE.HemisphereLight(0xffffff,0x334466,0.8); scene.add(hemi);
@@ -648,7 +648,7 @@ const Post={
     renderer.setRenderTarget(null); renderer.render(this.qs,this.cam);
   }
 };
-Post.init();
+Post.init(); window.__post=Post;
 
 /* ============================== /src/render/textures =====================
    Canvas-painted cartoon textures: sky gradients, strata dirt, grass caps,
