@@ -49,7 +49,12 @@ Everything lives in `index.html`, but the script is organized into banner-commen
   /physics    simulateShot()  shared integrator (game + bot AI use the SAME one)
               Projectile      live projectile with trail/homing/pierce
   /effects    FX         pooled particle bursts, shock rings, lightning, damage text
-  /camera     Cam        cinematic follow / projectile chase / shake / orbit
+  /camera     Cam        cinematic follow / projectile chase / impact zoom /
+                         shake / orbit / intro fly-through / winner orbit
+  /render/post Post      custom bloom + warm grade + vignette composer
+  /render/env  Env       living background: waves, foam, birds, butterflies,
+                         airships, leaves & snow, windmill blades
+  /render/decals Decals  persistent scorch marks on crater faces
   /game       Game       turn state machine: aim -> firing -> resolve -> aim|over
               Bot        grid-search AI over simulateShot with difficulty error
   /ui         UI, Setup  menus, lobby, HUD, keyboard input, pause, end screen
@@ -111,7 +116,7 @@ If you add external assets, use only free/open-licensed ones and list URL + lice
 
 ## 7. Performance notes
 
-Targets 60 FPS on desktop: geometry counts are tiny (terrain ≈ 500 tris, rebuilt only on explosions), particles are pooled `THREE.Points`, shadows can be disabled in Settings, pixel ratio is capped at 2, and the whole sim is dt-clamped so slow frames never explode the physics.
+Targets 60 FPS on desktop: bloom runs at half resolution and can be disabled in Settings, geometry counts are tiny (terrain ≈ 500 tris, rebuilt only on explosions), particles are pooled `THREE.Points`, shadows can be disabled in Settings, pixel ratio is capped at 2, and the whole sim is dt-clamped so slow frames never explode the physics.
 
 ## 8. License / credits
 
